@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /checkout
+Disallow: /orders
+Disallow: /order-confirmation
+Disallow: /auth/callback
+Disallow: /reset-password

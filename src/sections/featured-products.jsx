@@ -1,29 +1,16 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import ProductCard from "../components/product-card";
-import { supabase } from "../lib/supabaseClient";
+import { useProductStore } from "../lib/productStore";
 
 export default function FeaturedProducts() {
-  const [products, setProducts] = useState([]);
-  const [error, setError] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const products = useProductStore((state) => state.products);
+  const error = useProductStore((state) => state.error);
+  const loading = useProductStore((state) => state.loading);
+  const fetchProducts = useProductStore((state) => state.fetchProducts);
 
   useEffect(() => {
-    async function fetchProducts() {
-      const { data, error } = await supabase
-        .from("products")
-        .select("*");
-
-      if (error) {
-        setError(error);
-      } else {
-        setProducts(data || []);
-      }
-
-      setLoading(false);
-    }
-
     fetchProducts();
-  }, []);
+  }, [fetchProducts]);
 
   return (
     <section id="shop" className="py-20 px-4 sm:px-6 lg:px-8">
@@ -41,19 +28,19 @@ export default function FeaturedProducts() {
         </p>
       </div>
 
-      {loading && (
+      {loading && products.length === 0 && (
         <p className="text-center mt-10 text-[var(--text-muted)]">
           Loading products...
         </p>
       )}
 
-      {error && (
+      {error && products.length === 0 && (
         <p className="text-red-800 bg-red-50 p-4 rounded-xl border border-red-200 text-center mt-4">
-          {error.message}
+          {error}
         </p>
       )}
 
-      {!loading && !error && (
+      {(!loading || products.length > 0) && !error && (
         <div className="mt-12 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
           {products.map((product) => (
             <ProductCard

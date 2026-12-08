@@ -2,19 +2,19 @@
 
 export default function AboutPage() {
   return (
-    <main className="flex-grow bg-[var(--bg-primary)] text-[var(--text-primary)] antialiased">
+    <main className="grow bg-[var(--bg-primary)] text-[var(--text-primary)] antialiased">
       
       {/* Headline */}
       <section className="py-20 px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-7xl text-center">
-          <h2 className="text-4xl md:text-5xl font-light">We Believe In Everyone Having A Say</h2>
+          <h1 className="text-4xl md:text-5xl font-light">We Believe In Everyone Having A Say</h1>
         </div>
       </section>
 
       {/* Hero Image */}
       <section className="py-20 px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-7xl">
-          <img src="/abt.jpg" alt="About Us" className="w-full h-[400px] md:h-[600px] object-cover rounded-3xl border border-[var(--border-primary)] shadow-[var(--shadow-soft)]" />
+          <img src="/abt.jpg" alt="DripKart design studio" loading="lazy" decoding="async" className="w-full h-[400px] md:h-[600px] object-cover rounded-3xl border border-[var(--border-primary)] shadow-[var(--shadow-soft)]" />
         </div>
       </section>
 

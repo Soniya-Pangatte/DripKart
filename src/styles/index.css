@@ -1,5 +1,25 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap");
 @import "tailwindcss";
+
+@theme inline {
+  --color-background: var(--bg-primary);
+  --color-foreground: var(--text-primary);
+  --color-card: var(--surface-card);
+  --color-card-foreground: var(--text-primary);
+  --color-popover: var(--surface-card);
+  --color-popover-foreground: var(--text-primary);
+  --color-primary: var(--btn-primary);
+  --color-primary-foreground: #ffffff;
+  --color-secondary: var(--bg-section);
+  --color-secondary-foreground: var(--text-primary);
+  --color-muted: var(--surface-input);
+  --color-muted-foreground: var(--text-muted);
+  --color-accent: var(--btn-secondary-hover);
+  --color-accent-foreground: var(--text-primary);
+  --color-destructive: #991b1b;
+  --color-border: var(--border-primary);
+  --color-input: var(--border-primary);
+  --color-ring: var(--btn-primary);
+}
 
 @layer base {
   :root {
@@ -8,23 +28,30 @@
     /* Design Tokens - Colors */
     --bg-primary: #F8F5F1;
     --bg-section: #F3EDE4;
+    --bg-secondary: #F3EDE4;
     --bg-nav: #EEE4D8;
     --bg-footer: #E8DDD0;
     
     --surface-card: #FFFCF8;
+    --surface: #FFFCF8;
     --surface-input: #F6EFE7;
     
     --border-primary: #D9CCBC;
+    --border: #D9CCBC;
     
     --text-primary: #2E2723;
     --text-secondary: #6F655B;
     --text-muted: #9A8E82;
     
     --btn-primary: #3B2D25;
+    --button-primary: #3B2D25;
     --btn-primary-hover: #564236;
+    --button-hover: #564236;
     --btn-secondary-hover: #EFE6DB;
     
     --accent: #A67C52;
+    --accent-camel: #A67C52;
+    --accent-terra: #9A5B44;
     
     /* Design Tokens - Shadows */
     --shadow-soft: 0 10px 30px rgba(46, 39, 35, 0.04);

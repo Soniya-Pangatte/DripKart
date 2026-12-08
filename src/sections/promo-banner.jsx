@@ -1,4 +1,4 @@
-import { Button } from "@/components/ui/button";
+import { Link } from "react-router-dom";
 import { Sparkles } from "lucide-react";
 
 export default function PromoBanner() {
@@ -14,9 +14,9 @@ export default function PromoBanner() {
           <p className="max-w-xl text-base leading-8 text-[var(--text-secondary)]">
             Experience clean lines, soft textures, and refined product storytelling with everything you need for minimal everyday style.
           </p>
-          <button className="luxury-button-primary">
+          <Link to="/shop" className="luxury-button-primary inline-block">
             Shop the collection
-          </button>
+          </Link>
         </div>
 
         <div className="relative overflow-hidden rounded-2xl border border-[var(--border-primary)] bg-[var(--surface-card)] p-8">

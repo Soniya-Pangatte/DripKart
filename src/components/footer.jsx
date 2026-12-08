@@ -1,6 +1,9 @@
-"use client"
-
+import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
+import { supabase } from "@/lib/supabaseClient";
+import SizeGuideModal from "@/components/SizeGuideModal";
+
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 // Minimal inline SVGs
 const TwitterIcon = () => (
@@ -24,6 +27,72 @@ const InstagramIcon = () => (
 );
 
 export default function Footer() {
+  const [email, setEmail] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  const [newsletterFeedback, setNewsletterFeedback] = useState(null);
+  const [sizeGuideOpen, setSizeGuideOpen] = useState(false);
+  const submittingRef = useRef(false);
+
+  const handleNewsletterSubmit = async (e) => {
+    e.preventDefault();
+    if (submittingRef.current || submitting) return;
+
+    const cleanEmail = email.trim().toLowerCase();
+    if (!cleanEmail) {
+      setNewsletterFeedback({ type: "error", text: "Please enter your email address." });
+      return;
+    }
+
+    if (!EMAIL_REGEX.test(cleanEmail)) {
+      setNewsletterFeedback({ type: "error", text: "Please enter a valid email address." });
+      return;
+    }
+
+    submittingRef.current = true;
+    setSubmitting(true);
+    setNewsletterFeedback(null);
+
+    try {
+      const { error } = await supabase
+        .from("newsletter_subscribers")
+        .insert({ email: cleanEmail });
+
+      if (error) {
+        if (error.code === "23505") {
+          setNewsletterFeedback({
+            type: "info",
+            text: "You are already subscribed to DripKart updates.",
+          });
+        } else if (/newsletter_subscribers/i.test(error.message) && /could not find|does not exist/i.test(error.message)) {
+          setNewsletterFeedback({
+            type: "error",
+            text: "Newsletter backend is not configured yet (missing newsletter_subscribers table).",
+          });
+        } else {
+          setNewsletterFeedback({
+            type: "error",
+            text: error.message || "Unable to subscribe right now. Please try again later.",
+          });
+        }
+        return;
+      }
+
+      setNewsletterFeedback({
+        type: "success",
+        text: "Subscribed! Thank you for joining DripKart.",
+      });
+      setEmail("");
+    } catch {
+      setNewsletterFeedback({
+        type: "error",
+        text: "Network error while subscribing. Please try again later.",
+      });
+    } finally {
+      submittingRef.current = false;
+      setSubmitting(false);
+    }
+  };
+
   return (
     <footer className="w-full bg-[var(--bg-footer)] pt-[80px] pb-[60px] px-4 sm:px-6 lg:px-8 text-[var(--text-primary)]">
       <div className="mx-auto max-w-7xl grid grid-cols-1 md:grid-cols-4 gap-12 md:gap-8">
@@ -37,9 +106,9 @@ export default function Footer() {
             A quiet narrative of refined essentials. Timeless pieces designed for a curated lifestyle.
           </p>
           <div className="flex space-x-5 pt-4 text-[var(--text-primary)]">
-            <a href="#" aria-label="Instagram" className="hover:text-[var(--text-secondary)] transition-colors"><InstagramIcon /></a>
-            <a href="#" aria-label="Twitter" className="hover:text-[var(--text-secondary)] transition-colors"><TwitterIcon /></a>
-            <a href="#" aria-label="Facebook" className="hover:text-[var(--text-secondary)] transition-colors"><FacebookIcon /></a>
+            <button type="button" disabled title="Instagram page coming soon" aria-label="Instagram (coming soon)" className="opacity-50 cursor-not-allowed"><InstagramIcon /></button>
+            <button type="button" disabled title="Twitter page coming soon" aria-label="Twitter (coming soon)" className="opacity-50 cursor-not-allowed"><TwitterIcon /></button>
+            <button type="button" disabled title="Facebook page coming soon" aria-label="Facebook (coming soon)" className="opacity-50 cursor-not-allowed"><FacebookIcon /></button>
           </div>
         </div>
 
@@ -48,32 +117,62 @@ export default function Footer() {
           <h4 className="text-xs font-semibold uppercase tracking-widest mb-2">Explore</h4>
           <Link to="/shop" className="text-sm font-light text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors">Shop Collection</Link>
           <Link to="/about" className="text-sm font-light text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors">About Us</Link>
-          <Link to="#" className="text-sm font-light text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors">Campaigns</Link>
-          <Link to="#" className="text-sm font-light text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors">Journal</Link>
+          <Link to="/wishlist" className="text-sm font-light text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors">Wishlist</Link>
+          <button type="button" disabled title="Journal coming soon" className="text-left text-sm font-light text-[var(--text-muted)] cursor-not-allowed">Journal (Coming Soon)</button>
         </div>
 
         {/* Links Column 2 */}
         <div className="flex flex-col space-y-5">
           <h4 className="text-xs font-semibold uppercase tracking-widest mb-2">Support</h4>
           <Link to="/contact" className="text-sm font-light text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors">Contact Us</Link>
-          <Link to="#" className="text-sm font-light text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors">Shipping & Returns</Link>
-          <Link to="#" className="text-sm font-light text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors">FAQ</Link>
-          <Link to="#" className="text-sm font-light text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors">Size Guide</Link>
+          <Link to="/orders" className="text-sm font-light text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors">My Orders</Link>
+          <button
+            type="button"
+            onClick={() => setSizeGuideOpen(true)}
+            className="text-left text-sm font-light text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
+          >
+            Size Guide
+          </button>
+          <button type="button" disabled title="FAQ coming soon" className="text-left text-sm font-light text-[var(--text-muted)] cursor-not-allowed">FAQ (Coming Soon)</button>
         </div>
 
         {/* Newsletter Column */}
         <div className="flex flex-col space-y-5">
           <h4 className="text-xs font-semibold uppercase tracking-widest mb-2">Newsletter</h4>
           <p className="text-sm font-light text-[var(--text-secondary)]">Subscribe to receive updates, access to exclusive deals, and more.</p>
-          <form className="mt-2 relative">
-            <input 
-              type="email" 
-              placeholder="Enter your email" 
-              className="w-full bg-transparent border-b border-[var(--border-primary)] py-3 text-sm focus:outline-none focus:border-[var(--btn-primary)] transition-colors"
-            />
-            <button type="submit" className="absolute right-0 top-3 text-[var(--text-primary)] hover:text-[var(--text-secondary)] uppercase text-xs tracking-widest font-medium">
-              Subscribe
-            </button>
+          <form onSubmit={handleNewsletterSubmit} noValidate className="mt-2 space-y-3">
+            <div className="relative">
+              <input
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                disabled={submitting}
+                aria-label="Newsletter email address"
+                placeholder="Enter your email"
+                className="w-full bg-transparent border-b border-[var(--border-primary)] py-3 pr-24 text-sm focus:outline-none focus:border-[var(--btn-primary)] transition-colors disabled:opacity-60"
+              />
+              <button
+                type="submit"
+                disabled={submitting}
+                className="absolute right-0 top-3 text-[var(--text-primary)] hover:text-[var(--text-secondary)] uppercase text-xs tracking-widest font-medium disabled:opacity-60 disabled:cursor-not-allowed"
+              >
+                {submitting ? "Sending..." : "Subscribe"}
+              </button>
+            </div>
+            {newsletterFeedback && (
+              <p
+                role="status"
+                className={`text-xs ${
+                  newsletterFeedback.type === "success"
+                    ? "text-emerald-800"
+                    : newsletterFeedback.type === "info"
+                      ? "text-[var(--text-primary)]"
+                      : "text-red-800"
+                }`}
+              >
+                {newsletterFeedback.text}
+              </p>
+            )}
           </form>
         </div>
 
@@ -83,10 +182,12 @@ export default function Footer() {
       <div className="mx-auto max-w-7xl mt-24 pt-8 border-t border-[var(--border-primary)] flex flex-col md:flex-row justify-between items-center gap-4 text-xs font-light text-[var(--text-muted)]">
         <p>© {new Date().getFullYear()} DripKart. All rights reserved.</p>
         <div className="flex space-x-6">
-          <Link to="#" className="hover:text-[var(--text-secondary)] transition-colors">Privacy Policy</Link>
-          <Link to="#" className="hover:text-[var(--text-secondary)] transition-colors">Terms of Service</Link>
+          <button type="button" disabled title="Privacy Policy coming soon" className="cursor-not-allowed opacity-75">Privacy Policy</button>
+          <button type="button" disabled title="Terms of Service coming soon" className="cursor-not-allowed opacity-75">Terms of Service</button>
         </div>
       </div>
+
+      <SizeGuideModal open={sizeGuideOpen} onClose={() => setSizeGuideOpen(false)} />
     </footer>
   );
 }

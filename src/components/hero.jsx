@@ -6,8 +6,8 @@ import { motion, AnimatePresence } from "framer-motion";
 const BANNERS = [
   {
     id: 1,
-    image: "hg2.jpg", // Desktop banner
-    mobileImage: "hg2.jpg", // Mobile banner
+    image: "/hg2.jpg", // Desktop banner
+    mobileImage: "/hg2.jpg", // Mobile banner
     title: "EVERYDAY FASHION DEALS",
     subtitle: "Premium Shirts & Combos",
     deal: "FLAT 60% OFF",
@@ -15,21 +15,21 @@ const BANNERS = [
   },
   {
     id: 2,
-    image: "hg3.jpg",
-    mobileImage: "hg3.jpg",
+    image: "/hg3.jpg",
+    mobileImage: "/hg3.jpg",
     title: "NEW ARRIVALS DROPPING",
     subtitle: "Oversized Tees & Cargo Pants",
     deal: "STARTING AT ₹399",
-    link: "/shop/new-arrivals"
+    link: "/shop"
   },
   {
     id: 3,
-    image: "hg4.jpg",
-    mobileImage: "hg4.jpg",
+    image: "/hg4.jpg",
+    mobileImage: "/hg4.jpg",
     title: "THE ULTIMATE CARGO WARDROBE",
     subtitle: "Heavyweight Boxers & Shorts",
     deal: "BUY 2 GET 1 FREE",
-    link: "/shop/bottomwear"
+    link: "/shop"
   }
 ];
 
@@ -74,8 +74,9 @@ export default function HeroSection() {
             <img
               src={currentBanner.image}
               alt={currentBanner.title}
-              className="w-full h-full object-cover object-center rendering-crisp-edges"
-              style={{ imageRendering: "high-quality" }}
+              fetchPriority="high"
+              decoding="async"
+              className="w-full h-full object-cover object-center"
             />
           </picture>
           {/* Ambient Contrast Tint Mask */}
@@ -107,7 +108,7 @@ export default function HeroSection() {
 
           <div className="pt-4">
             <Link
-              to="/shop"
+              to={currentBanner.link}
               className="luxury-button-primary inline-block bg-white text-[var(--text-primary)] hover:bg-[var(--surface-input)]"
             >
               Shop Collection
@@ -118,13 +119,17 @@ export default function HeroSection() {
 
       {/* 3. Manual Pagination Arrows */}
       <button
+        type="button"
         onClick={handlePrev}
+        aria-label="Previous slide"
         className="absolute left-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white/20 hover:bg-white/40 text-white flex items-center justify-center text-sm backdrop-blur-sm transition opacity-0 hover:opacity-100 md:opacity-100 border border-white/30"
       >
         ❮
       </button>
       <button
+        type="button"
         onClick={handleNext}
+        aria-label="Next slide"
         className="absolute right-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white/20 hover:bg-white/40 text-white flex items-center justify-center text-sm backdrop-blur-sm transition opacity-0 hover:opacity-100 md:opacity-100 border border-white/30"
       >
         ❯
@@ -134,8 +139,10 @@ export default function HeroSection() {
       <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2">
         {BANNERS.map((banner, index) => (
           <button
+            type="button"
             key={banner.id}
             onClick={() => setCurrentIndex(index)}
+            aria-label={`Go to slide ${index + 1}`}
             className={`h-1.5 rounded-full transition-all duration-300 ${
               currentIndex === index ? "w-8 bg-white" : "w-2 bg-white/50 hover:bg-white/80"
             }`}

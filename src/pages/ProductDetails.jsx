@@ -106,9 +106,10 @@ export default function ProductDetails() {
         <section className="lg:col-span-7 flex flex-col-reverse md:flex-row gap-4">
           
           {/* Vertical Gallery Thumbnail Strip Array */}
-          <div className="flex flex-row md:flex-col gap-3 overflow-x-auto md:overflow-y-auto no-scrollbar md:w-20 shrink-0">
+          <div className="flex flex-row md:flex-col gap-3 overflow-x-auto md:overflow-y-auto md:w-20 shrink-0">
             {currentVariant.images.map((imgUrl, index) => (
               <button
+                type="button"
                 key={index}
                 onClick={() => setActiveImageIndex(index)}
                 className={`w-16 h-20 rounded-xl overflow-hidden bg-[var(--surface-input)] border-2 shrink-0 transition ${
@@ -121,11 +122,11 @@ export default function ProductDetails() {
           </div>
 
           {/* Large Primary Showcase Canvas Window */}
-          <div className="flex-grow aspect-[3/4] rounded-3xl overflow-hidden bg-[var(--surface-input)] relative group border border-[var(--border-primary)] shadow-[var(--shadow-soft)]">
+          <div className="grow aspect-[3/4] rounded-3xl overflow-hidden bg-[var(--surface-input)] relative group border border-[var(--border-primary)] shadow-[var(--shadow-soft)]">
             <span className="absolute top-4 left-4 bg-[var(--surface-card)] text-[var(--text-secondary)] text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full z-10 shadow-sm">
               Bestseller
             </span>
-            <button className="absolute top-4 right-4 w-9 h-9 bg-[var(--surface-card)] rounded-full flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--btn-primary)] shadow-sm transition z-10">
+            <button type="button" className="absolute top-4 right-4 w-9 h-9 bg-[var(--surface-card)] rounded-full flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--btn-primary)] shadow-sm transition z-10">
               <Heart className="w-4 h-4" />
             </button>
             <img
@@ -186,6 +187,7 @@ export default function ProductDetails() {
             <div className="flex flex-wrap gap-3">
               {PRODUCT_DATA.variants.map((v, idx) => (
                 <button
+                  type="button"
                   key={v.colorName}
                   onClick={() => handleVariantChange(idx)}
                   title={v.colorName}
@@ -205,13 +207,14 @@ export default function ProductDetails() {
               <label className="text-xs uppercase font-bold tracking-widest text-[var(--text-secondary)]">
                 Select Size
               </label>
-              <button className="text-xs font-bold text-[var(--text-primary)] underline hover:text-[var(--text-secondary)]">
+              <button type="button" className="text-xs font-bold text-[var(--text-primary)] underline hover:text-[var(--text-secondary)]">
                 Size Guide
               </button>
             </div>
             <div className="flex flex-wrap gap-2.5">
               {PRODUCT_DATA.sizes.map((sz) => (
                 <button
+                  type="button"
                   key={sz}
                   onClick={() => setSelectedSize(sz)}
                   className={`min-w-[54px] h-11 border text-xs font-bold rounded-2xl transition ${
@@ -228,7 +231,7 @@ export default function ProductDetails() {
 
           {/* Primary Action Button Triggers Row */}
           <div className="flex items-center gap-3 pt-4">
-            <button className="flex-grow h-14 luxury-button-primary flex items-center justify-center gap-2">
+            <button type="button" className="grow h-14 luxury-button-primary flex items-center justify-center gap-2">
               <ShoppingBag className="w-4 h-4" /> Add To Bag
             </button>
           </div>

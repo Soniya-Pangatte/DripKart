@@ -4,7 +4,7 @@ import TestimonialsSection from "@/sections/testimonials-section";
 
 export default function HomePage() {
   return (
-    <main className="flex-grow bg-[var(--bg-primary)] text-[var(--text-primary)] antialiased">
+    <main className="grow bg-[var(--bg-primary)] text-[var(--text-primary)] antialiased">
       {/* 1. Split-screen Hero (Handles its own full width) */}
       <HeroSection />
 
@@ -17,6 +17,8 @@ export default function HomePage() {
   <video
   className="absolute inset-0 w-full h-full object-cover"
   src="/bg-video.mp4"
+  preload="metadata"
+  aria-hidden="true"
   autoPlay
   muted
   loop
